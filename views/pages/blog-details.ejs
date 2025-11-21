@@ -1,0 +1,104 @@
+<%- include('../partials/header.ejs') %>
+      <!-- ============================================================== -->
+      <!-- End Left Sidebar - style you can find in sidebar.scss  -->
+      <!-- ============================================================== -->
+      <!-- ============================================================== -->
+      <!-- Page wrapper  -->
+      <!-- ============================================================== -->
+      <div class="page-wrapper">
+        <!-- ============================================================== -->
+        <!-- Bread crumb and right sidebar toggle -->
+        <!-- ============================================================== -->
+        <div class="page-breadcrumb">
+          <div class="row">
+            <div class="col-12 d-flex no-block align-items-center">
+              <h4 class="page-title">Tables</h4>
+              <div class="ms-auto text-end">
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                      Library
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Bread crumb and right sidebar toggle -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- Container fluid  -->
+        <!-- ============================================================== -->
+        <div class="container-fluid">
+          <!-- ============================================================== -->
+          <!-- Start Page Content -->
+          <!-- ============================================================== -->
+          <div class="row">
+            <div class="row justify-content-center">
+                <div class="col-md-8 mb-4">
+                  <div class="card shadow-sm py-3" style="border-radius: 12px; overflow:hidden;">
+                    <img src="/<%= blog.image %>" class="card-img-top" alt="<%= blog.title %>" style="height:300px; object-fit:contain;">
+                    <div class="card-body">
+                      <h5 class="card-title"><%= blog.title %></h5>
+                       <p><strong>Category:</strong> <%= blog.category %></p>
+                       <p><strong>Description:</strong> <%= blog.description %></p>
+                       <p><strong>Date:</strong> <%= moment(blog.createdAt).format("DD MMM YYYY") %></p>
+                    </div>
+                  </div>
+                  <!-- COMMENTS SECTION -->
+                  <div class="card mt-4">
+                    <div class="card-header">
+                      <h5>Comments</h5>
+                    </div>
+                    <div class="card-body">
+
+                      <!-- Add Comment Form -->
+                      <form action="/blog/<%= blog._id %>/comment" method="POST">
+                        <div class="mb-3">
+                          <label class="form-label">Add a comment</label>
+                          <textarea name="comment" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <button class="btn btn-primary">Submit</button>
+                      </form>
+
+                      <hr>
+
+                      <!-- Show All Comments -->
+                      <% if (blog.comments && blog.comments.length > 0) { %>
+                        <% blog.comments.forEach(c => { %>
+                          <div class="border rounded p-2 mb-2">
+                            <strong><%= c.userName || "Anonymous" %></strong>
+                            <p class="mb-1"><%= c.text %></p>
+                            <small class="text-muted"><%= moment(c.date).format("DD MMM YYYY") %></small>
+                          </div>
+                        <% }) %>
+                      <% } else { %>
+                        <p class="text-muted">No comments yet.</p>
+                      <% } %>
+
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+          <!-- ============================================================== -->
+          <!-- End PAge Content -->
+          <!-- ============================================================== -->
+          <!-- ============================================================== -->
+          <!-- Right sidebar -->
+          <!-- ============================================================== -->
+          <!-- .right-sidebar -->
+          <!-- ============================================================== -->
+          <!-- End Right sidebar -->
+          <!-- ============================================================== -->
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Container fluid  -->
+        <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- footer -->
+        <!-- ============================================================== -->
+<%- include('../partials/footer.ejs') %>
